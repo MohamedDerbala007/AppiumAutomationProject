@@ -2,6 +2,45 @@ package AppiumAcademy;
 
 public class CoreJavaBrushUp1 {
 
+	public record MaxValueColumnSummary(int maxValue, int maxRow, int maxColumn, int minValueInMaxColumn) {
+	}
+
+	public static MaxValueColumnSummary getMaxValueAndColumnMin(int[][] matrix) {
+		if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+			throw new IllegalArgumentException("Matrix must be non-empty");
+		}
+
+		int columnCount = matrix[0].length;
+		for (int[] row : matrix) {
+			if (row == null || row.length != columnCount) {
+				throw new IllegalArgumentException("Matrix must be rectangular and contain no null rows");
+			}
+		}
+
+		int maxValue = matrix[0][0];
+		int maxRow = 0;
+		int maxColumn = 0;
+
+		for (int row = 0; row < matrix.length; row++) {
+			for (int column = 0; column < matrix[row].length; column++) {
+				if (matrix[row][column] > maxValue) {
+					maxValue = matrix[row][column];
+					maxRow = row;
+					maxColumn = column;
+				}
+			}
+		}
+
+		int minValueInMaxColumn = matrix[0][maxColumn];
+		for (int row = 1; row < matrix.length; row++) {
+			if (matrix[row][maxColumn] < minValueInMaxColumn) {
+				minValueInMaxColumn = matrix[row][maxColumn];
+			}
+		}
+
+		return new MaxValueColumnSummary(maxValue, maxRow, maxColumn, minValueInMaxColumn);
+	}
+
 	public static void main(String[] args) {
 		int myNum = 5;
 		String myName = "mohamed";
@@ -42,5 +81,16 @@ public class CoreJavaBrushUp1 {
 				System.out.println(i);
 			}
 		}
+
+		int[][] matrix = {
+				{2, 6, 4},
+				{8, 5, 7},
+				{1, 9, 3}
+		};
+
+		MaxValueColumnSummary summary = getMaxValueAndColumnMin(matrix);
+		System.out.println("Max value: " + summary.maxValue());
+		System.out.println("Row of max value: " + summary.maxRow());
+		System.out.println("Min value in max column: " + summary.minValueInMaxColumn());
 	}
 }
